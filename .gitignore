@@ -1,0 +1,9 @@
+/target
+/.tools
+/desktop/node_modules
+/desktop/dist
+/desktop/src-tauri/gen/schemas
+
+# Results files hold recovery phrases: never commit them
+vanities*.json*
+/New Text Document.txt

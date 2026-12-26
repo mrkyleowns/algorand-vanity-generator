@@ -1,0 +1,52 @@
+[package]
+name = "algorand-vanity"
+version = "0.7.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[workspace]
+members = ["desktop/src-tauri"]
+
+[features]
+default = ["cli"]
+# The command-line program. The desktop app uses the library without it.
+cli = ["dep:clap", "dep:crossterm", "dep:ratatui", "dep:thousands"]
+
+[[bin]]
+name = "algorand-vanity"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+bip39 = "2"
+clap = { version = "4", features = ["derive"], optional = true }
+crossterm = { version = "0.27", optional = true }
+# Loads the graphics driver when a GPU search starts, so the programs also run without one
+cudarc = { version = "=0.12.1", default-features = false, features = ["std", "driver", "nvrtc", "cuda-12060"] }
+data-encoding = "2"
+ed25519-dalek = "2"
+flate2 = "1"
+libloading = "0.8"
+num-bigint = "0.4"
+rand = "0.8"
+ratatui = { version = "0.24", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thousands = { version = "0.2", optional = true }
+zeroize = "1"
+
+[build-dependencies]
+# Compiles the Falcon library in vendor/falcon
+cc = "1"
+# Only used when the GPU code has changed: see build.rs
+cudarc = { version = "=0.12.1", default-features = false, features = ["std", "driver", "nvrtc", "cuda-12060"] }
+flate2 = "1"
+libloading = "0.8"
+num-bigint = "0.4"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

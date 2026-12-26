@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Colours are defined once per theme; components only use the names in @theme */
+:root {
+  color-scheme: dark;
+  --bg: #0b0e13;
+  --panel: #10141b;
+  --card: #161b24;
+  --raised: #1e2530;
+  --selected: #1e2530;
+  --field: #0d1118;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --text: #e9edf3;
+  --text-2: #a3adbb;
+  --text-3: #8490a0;
+  --accent: #2fd6b5;
+  --accent-hover: #54e2c5;
+  --accent-ink: #04231c;
+  --accent-soft: rgb(47 214 181 / 0.13);
+  --track: rgb(47 214 181 / 0.16);
+  --warn: #f0b44c;
+  --warn-soft: rgb(240 180 76 / 0.12);
+  --danger: #f58080;
+  --danger-soft: rgb(245 128 128 / 0.12);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -16px rgb(0 0 0 / 0.7);
+  --pop-shadow: 0 16px 48px -12px rgb(0 0 0 / 0.75);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eceff3;
+  --panel: #f6f8fa;
+  --card: #ffffff;
+  --raised: #eff2f6;
+  --selected: #ffffff;
+  --field: #f8fafb;
+  --line: rgb(15 25 40 / 0.1);
+  --line-strong: rgb(15 25 40 / 0.22);
+  --text: #131a24;
+  --text-2: #475364;
+  --text-3: #5f6c7e;
+  --accent: #0a7a69;
+  --accent-hover: #086355;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(10 122 105 / 0.1);
+  --track: rgb(10 122 105 / 0.15);
+  --warn: #8a5600;
+  --warn-soft: rgb(214 144 20 / 0.14);
+  --danger: #bd2f2f;
+  --danger-soft: rgb(200 50 50 / 0.09);
+  --card-shadow: 0 1px 2px rgb(15 25 40 / 0.05), 0 8px 24px -18px rgb(15 25 40 / 0.25);
+  --pop-shadow: 0 16px 48px -12px rgb(15 25 40 / 0.35);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-selected: var(--selected);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-track: var(--track);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --shadow-card: var(--card-shadow);
+  --shadow-pop: var(--pop-shadow);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  --animate-page: page 0.22s ease-out;
+  --animate-pop: pop 0.16s ease-out;
+  --animate-row: row 0.5s ease-out;
+  /* In steps, so that the window is not redrawn on every frame of a whole search */
+  --animate-pulse-dot: pulse-dot 1.4s steps(5) infinite;
+
+  @keyframes page {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+  @keyframes row {
+    from {
+      background: var(--accent-soft);
+    }
+  }
+  @keyframes pulse-dot {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    overflow: hidden;
+    user-select: none;
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    background-clip: content-box;
+    border: 4px solid transparent;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Slider: the filled part comes from --fill, set by the component */
+@utility slider {
+  appearance: none;
+  height: 20px;
+  width: 100%;
+  background: transparent;
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 4px solid var(--card);
+    box-shadow: 0 0 0 1px var(--line-strong);
+    transition: border-width 0.12s;
+  }
+  &:hover::-webkit-slider-thumb {
+    border-width: 3px;
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
